@@ -7,6 +7,7 @@ import android.view.View
 import android.webkit.WebView
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -122,9 +123,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         download.setOnClickListener {
+            // Use the app ID entered on the start screen; no app ID is hardcoded in the sample.
+            if (appId.isNullOrBlank()) {
+                Toast.makeText(this, R.string.app_id_required, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             GlamAr.setExperience(
                 experience = "skinAnalysis",
-                options = SkinAnalysisExperienceOptions(appId = "0732f85d-5768-462e-a50a-174840438a69")
+                options = SkinAnalysisExperienceOptions(appId = appId)
             )
         }
     }
