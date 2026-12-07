@@ -28,17 +28,16 @@ Instead of using your actual username and password, it's recommended to use acce
 
 1. Log in to [Sonatype Central Portal](https://central.sonatype.com/)
 
-## Sonatype ossh and nexus repository manager account details
-Username:	pixelbin@dev
-email: dev@pixelbin.io
-password: Captureretail@123
+2. Go to **Account → Generate User Token** and copy the token username and token password
+3. Put them in your local `~/.gradle/gradle.properties` (see below), **never in this repo**
+
+## Sonatype account details
+The shared account is registered to `dev@pixelbin.io`. Get the username and password from the
+team password manager (`<password manager entry>`), or ask `<owner>` for access.
 
 ## glamar user token
-<server>
-<id>${server}</id>
-<username>v5Er7V</username>
-<password>p9JDU2TysmZcWzS2Ndne2unbYhiVYzcEX</password>
-</server>
+Use your own user token (steps above), or the shared one stored in the team password manager.
+Never commit token values to this repository.
 
 ### 2. GPG Signing Key Setup
 
@@ -56,8 +55,8 @@ brew install gnupg
 gpg --gen-key
 ```
 
-Follow the prompts to create a key. Use dev@pixelbin.io email address
-And optional dev@pixelbin as password or you can use your own password but make sure to remember it.
+Follow the prompts to create a key. Use dev@pixelbin.io email address.
+Choose a strong passphrase and store it in the team password manager. Never commit it to this repo.
 
 #### Export Your Public Key
 
@@ -83,15 +82,15 @@ Replace `YOUR_KEY_ID` with your GPG key ID (the 8-character ID shown after "pub"
 
 #### Option 1: Configure Signing in Gradle Properties
 
-Create a `~/.gradle/gradle.properties` file with your Sonatype credentials:
+Create a `~/.gradle/gradle.properties` file in your **home folder** (not in this repo) with your Sonatype credentials:
 
 ```properties
-signing.keyId=your gpg key
-signing.password=dev@pixelbin or your own password
-signing.secretKeyRingFile=/Users/[replace with your mac username]/.gnupg/secring.gpg // or whatever path you stored securing.gpg
-# Sonatype credentials using access tokens
-mavenCentralUsername=v5Er7V
-mavenCentralPassword=p9JDU2TysmZcWzS2Ndne2unbYhiVYzcEX
+signing.keyId=<your GPG key ID>
+signing.password=<your GPG key passphrase>
+signing.secretKeyRingFile=/Users/<your mac username>/.gnupg/secring.gpg
+# Sonatype credentials using access tokens (from Central Portal or the team password manager)
+mavenCentralUsername=<token username>
+mavenCentralPassword=<token password>
 ```
 
 ## Publishing Steps
